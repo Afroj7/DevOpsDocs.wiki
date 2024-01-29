@@ -38,12 +38,17 @@ for more info on VM please [Click Here](https://azure.microsoft.com/en-in/resour
 9. Rest of the sections can be updated as default and in the final section of <B>Review + Create</B> click on create to create your Virtual Machine(VM).
 
 ## How to open ports on Azure VM:
-Once you created the Virtual Machine we should open the ports in the Azure Portal in order to connect to the VM. For opening the ports in Azure
-Select the VM where you want to open the ports.
+Once you created the Virtual Machine we should open the ports in the Azure Portal in order to connect to the VM. 
 <div>
 <img src="https://github.com/Afroj7/DevOpsDocs/assets/158035857/2179e5c3-cbe6-487e-8ed3-3bf5cdb8ab9c" alt="Alter text" width="500"/>
 </div>
-Now in the left navigation click on networking and select <B>Add inbound port rule</B> to add the ports that you want to open.
-
-
-
+ Click on the VM -> Click on 'Networking' -> Click '<B>Allow inbound port rule</B>'<br>
+1. choose the <B>Inbound security rules</B> option and click the <B>Add</B> button.<br>
+2. Users can limit the <B>Source</B>, and <B>Source port ranges</B> as needed or choose the default (<B>Any</B>) setting.<br>
+3. Users can also limit the <B>Destination</B> details as required or leave the default (<B>Any</B>) settings.<br>
+4. After that, select a standard <B>Service</B> from the drop-down menu, such as <B>HTTP</B>. Users can also choose <B>Custom</B> settings if they want to provide a specific port to use.<br>
+5. (Optional) Then, change the <B>Name</B> or <B>Priority</B>. The priority will affect the order in which the rules get applied: the lower the numerical value, the earlier the rule is applied.<br>
+<div>
+<img src="https://i.stack.imgur.com/GqivG.png" alt="Alt Text" width="300"/>
+</div><br>
+6. Finally, click the <B>Add</B> button to create the rule.
