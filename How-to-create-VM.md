@@ -16,7 +16,7 @@ A virtual machine, commonly shortened to just VM, is no different than any other
 for more info on VM please [Click Here](https://azure.microsoft.com/en-in/resources/cloud-computing-dictionary/what-is-a-virtual-machine/)
 ## How to create a VM in Azure Portal
 <div>
-1. Sign in to [Azure Portal](https://portal.azure.com/#home)<br>
+1. Sign in to <a href="https://portal.azure.com/#home"> Azure Portal</a><br>
 2. once you login to azure portal you can either search for Virtual Machines in the search bar or select the option from the left navigation bar as shows below:
 </div>
 <div>
