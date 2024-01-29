@@ -37,4 +37,13 @@ for more info on VM please [Click Here](https://azure.microsoft.com/en-in/resour
 8. Under the <B>Networking</B> section define network connectivity for your virtual machine.<br>
 9. Rest of the sections can be updated as default and in the final section of <B>Review + Create</B> click on create to create your Virtual Machine(VM).
 
-## How to open ports on Azure VM
+## How to open ports on Azure VM:
+Once you created the Virtual Machine we should open the ports in the Azure Portal in order to connect to the VM. For opening the ports in Azure
+Select the VM where you want to open the ports.
+<div>
+<img src="https://github.com/Afroj7/DevOpsDocs/assets/158035857/2179e5c3-cbe6-487e-8ed3-3bf5cdb8ab9c" alt="Alter text" width="500"/>
+</div>
+Now in the left navigation click on networking and select <B>Add inbound port rule</B> to add the ports that you want to open.
+
+
+
