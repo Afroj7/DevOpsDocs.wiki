@@ -52,3 +52,6 @@ Once you created the Virtual Machine we should open the ports in the Azure Porta
 <img src="https://i.stack.imgur.com/GqivG.png" alt="Alt Text" width="300"/>
 </div><br>
 6. Finally, click the <B>Add</B> button to create the rule.
+
+## How to install Samba
+
