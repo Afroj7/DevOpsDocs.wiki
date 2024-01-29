@@ -14,26 +14,27 @@ A virtual machine, commonly shortened to just VM, is no different than any other
 ![image](https://github.com/Afroj7/DevOpsDocs/assets/158035857/3fa011e8-09cb-4fe7-baa5-0cf6403cb95e)
  
 for more info on VM please [Click Here](https://azure.microsoft.com/en-in/resources/cloud-computing-dictionary/what-is-a-virtual-machine/)
-
-
 ## How to create a VM in Azure Portal
-1. Sign in to [Azure Portal](https://portal.azure.com/#home)
+<div>
+1. Sign in to [Azure Portal](https://portal.azure.com/#home)<br>
 2. once you login to azure portal you can either search for Virtual Machines in the search bar or select the option from the left navigation bar as shows below:
+</div>
 <div>
 <img src="https://github.com/Afroj7/DevOpsDocs/assets/158035857/1a834ce1-2047-4715-a60b-c921f9393649" alt="Create a VM" width="500"/>
 </div>
-3. click on create a VM
-
+3. click on create a VM, then it will lead you to the below screen
 <div>
 <img src="https://private-user-images.githubusercontent.com/158035857/300423736-35d5293b-1285-4c60-aee7-51322c3cc990.jpeg?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDY1MjUwNjksIm5iZiI6MTcwNjUyNDc2OSwicGF0aCI6Ii8xNTgwMzU4NTcvMzAwNDIzNzM2LTM1ZDUyOTNiLTEyODUtNGM2MC1hZWU3LTUxMzIyYzNjYzk5MC5qcGVnP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI0MDEyOSUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNDAxMjlUMTAzOTI5WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OTQ3OGZlZTQ4Yjk0MTIxNWQyNGRlNTY4ZDdlYjc2Mzk1OTI0NDYzYjU4NTE4OTJjM2FkYTYyYWVkY2U4YzI0OCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmYWN0b3JfaWQ9MCZrZXlfaWQ9MCZyZXBvX2lkPTAifQ.Ju1u6DLKfQqTNuO9HzD5OAxU80vp3M0_cpYiVJk1bYM" alt="Create a VM" width="300"/>
 </div>
+4. Fill all the details in the basics section as shown in the above image like Virtual machine name, Region and time zone.<br>
+5. Under the <B>Administrator account</B> section select the authentication type either as SSH or Password
+<div>
+<img src="https://github.com/Afroj7/DevOpsDocs/assets/158035857/611eef24-b024-4f49-b63b-6529bd233b09" alt="Alternate text" width = "300"/>
+</div>
+6. Select the public inbound ports as SSH(22)<br>
+<I>(Port 22 is the default port for the SSH (Secure Shell) protocol, which is used for securely accessing and managing remote machines. When you open inbound port 22 on an Azure Virtual Machine (VM), you are essentially allowing incoming SSH traffic to that VM.)</I> <br>
+7. Now in the second section of <B>Disks</B> specify the OS disk size and type.<br>
+8. Under the <B>Networking</B> section define network connectivity for your virtual machine.<br>
+9. Rest of the sections can be updated as default and in the final section of <B>Review + Create</B> click on create to create your Virtual Machine(VM).
 
-
-
-
-
-
-
-
-
-
+## How to open ports on Azure VM
