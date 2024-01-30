@@ -25,7 +25,7 @@ For more info on Virtual Machine(VM) please [Click Here](https://azure.microsoft
 </div>
 5. Fill all the details in the <b>Basics</b> section as shown in the above image like Virtual machine name, Region and time zone.<br>
 <div>
-<img src="https://private-user-images.githubusercontent.com/158035857/300423736-35d5293b-1285-4c60-aee7-51322c3cc990.jpeg?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDY1MjUwNjksIm5iZiI6MTcwNjUyNDc2OSwicGF0aCI6Ii8xNTgwMzU4NTcvMzAwNDIzNzM2LTM1ZDUyOTNiLTEyODUtNGM2MC1hZWU3LTUxMzIyYzNjYzk5MC5qcGVnP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI0MDEyOSUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNDAxMjlUMTAzOTI5WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OTQ3OGZlZTQ4Yjk0MTIxNWQyNGRlNTY4ZDdlYjc2Mzk1OTI0NDYzYjU4NTE4OTJjM2FkYTYyYWVkY2U4YzI0OCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmYWN0b3JfaWQ9MCZrZXlfaWQ9MCZyZXBvX2lkPTAifQ.Ju1u6DLKfQqTNuO9HzD5OAxU80vp3M0_cpYiVJk1bYM" alt="Create a VM" width="300"/>
+<img src="https://github.com/Afroj7/DevOpsDocs/assets/158035857/e62159ee-f6a2-49c7-a3b1-3746f896175c" alt="Create a VM" width="300"/>
 </div>
 6. Under the <B>Administrator account</B> section select the authentication type either as SSH or Password
 <div>
@@ -54,4 +54,49 @@ Once you created the Virtual Machine we should open the ports in the Azure Porta
 6. Finally, click the <B>Add</B> button to create the rule.
 
 ## How to install Samba
+Samba is a free and open-source re-implementation of the [SMB/CIFS network file sharing protocol](https://docs.microsoft.com/en-us/windows/desktop/FileIO/microsoft-smb-protocol-and-cifs-protocol-overview) that allows end users to access files, printers, and other shared resources.
+### Prerequisites
+Before continuing, make sure you are logged in to your Ubuntu 18.04 system as a [user with sudo privileges](https://linuxize.com/post/how-to-create-a-sudo-user-on-ubuntu/).
+### Installing Samba on Ubuntu
+Open a terminal window and start installing samba using following steps:
+1. Start by updating the apt packages index:<br>
+   _$ Sudo apt update && Upgrade_<br>
+2. Install the Samba package with the following command:<br>
+   _$ Sudo apt install samba_<br>
+3. Once the installation is completed, the Samba service will start automatically. To check whether the Samba server is running, type:<br>
+   _$ Sudo systemctl status smbd_<br><br>
+     _smbd.service - Samba SMB Daemon<br>
+   Loaded: loaded (/lib/systemd/system/smbd.service; enabled; vendor preset: enabled)<br>
+   Active: active (running) since Wed 2019-11-27 09:25:38 UTC; 2min 12s ago<br>
+     Docs: man:smbd(8)<br>
+           man:samba(7)<br>
+           man:smb.conf(5)<br>
+ Main PID: 15142 (smbd)<br>
+   Status: "smbd: ready to serve connections..."<br>
+    Tasks: 4 (limit: 1152)<br>
+   CGroup: /system.slice/smbd.service<br>
+..._<br>
+At this point, Samba has been installed and ready to be configured.<br><br>
+## How to create and share a folder using Samba
+### Create a Folder to Share:
+   Choose or create a folder that you want to share. For example, let's create a folder named "Share" in your home directory:<br>
+   _$ Sudo mkdir ~/Share_<br>
+### Configure Samba
+   Edit the Samba configuration file to define the shared folder. Open the Samba configuration file in a text editor, such as nano:<br>
+   _$ Sudo nano /etc/samba/smb.conf_<br><br>
+Add the following lines at the end of the file:<br><br>
+    _[share]<br>
+    comment = Ubuntu File Server Share<br>
+    path = /srv/samba/share<br>
+    browsable = yes<br>
+    guest ok = yes<br>
+    read only = no<br>
+    create mask = 0755_<br>
+Save the File and close the current window and head back to previous terminal window<br>
+### Restart Samba
+Restart the Samba service to apply the changes:<br>
+_$ Sudo systemctl restart smbd.service nmbd.service_<br>
+## How to access the share from local
+Now, you should be able to access the shared folder from other devices on your network. Use the following address in a file explorer or the "Run" dialog (Windows key + R on Windows):<br>
+_ "\\\your_ubuntu_ip\SharedFolder" _
 
