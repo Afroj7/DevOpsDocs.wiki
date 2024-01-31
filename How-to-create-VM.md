@@ -1,4 +1,4 @@
-## Overview
+## Overview 
 In this article we will learn:
 * What is **Virtual Machine(VM)**
 * How to create a VM in **Azure Portal**
@@ -60,7 +60,7 @@ Before continuing, make sure you are logged in to your Ubuntu 18.04 system as a 
 ### Installing Samba on Ubuntu
 Open a terminal window and start installing samba using following steps:
 1. Start by updating the apt packages index:<br>
-   _$ Sudo apt update && Upgrade_<br>
+   ```$ Sudo apt update && Upgrade```<br>
 2. Install the Samba package with the following command:<br>
    _$ Sudo apt install samba_<br>
 3. Once the installation is completed, the Samba service will start automatically. To check whether the Samba server is running, type:<br>
